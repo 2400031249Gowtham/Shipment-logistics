@@ -1,0 +1,6 @@
+name: New Environment
+values:
+  - key: 'http://localhost:8080'
+    value: ''
+  - key: shipment_id
+    value: ''
