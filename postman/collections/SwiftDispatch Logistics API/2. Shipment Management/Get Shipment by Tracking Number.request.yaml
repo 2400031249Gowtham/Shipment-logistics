@@ -1,0 +1,7 @@
+$kind: http-request
+description: Retrieves shipment details by public tracking number.
+url: "{{baseUrl}}/api/shipments/tracking/{{trackingNumber}}"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 4000

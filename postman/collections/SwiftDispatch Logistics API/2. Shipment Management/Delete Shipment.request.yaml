@@ -1,0 +1,7 @@
+$kind: http-request
+description: Deletes a shipment by ID.
+url: "{{baseUrl}}/api/shipments/{{shipmentId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 7000

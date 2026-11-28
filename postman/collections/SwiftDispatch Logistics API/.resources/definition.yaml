@@ -1,0 +1,7 @@
+$kind: collection
+description: "Postman Collection for PS013: Real-Time Logistics Telemetry & Courier Tracking Platform (SwiftDispatch Logistics). Covers Authentication, Shipment Management, Real-Time Tracking, and Notifications routed via API Gateway."
+variables:
+  baseUrl: http://localhost:8080
+  jwtToken: ""
+  shipmentId: "1"
+  trackingNumber: SWIFT-TEST01

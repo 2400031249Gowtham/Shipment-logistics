@@ -1,0 +1,36 @@
+$kind: http-request
+description: Creates a shipment and generates unique SWIFT tracking number.
+url: "{{baseUrl}}/api/shipments"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "senderName": "Apex Electronics Distribution",
+      "senderPhone": "+91-9876500001",
+      "receiverName": "John Doe",
+      "receiverPhone": "+91-9876500002",
+      "pickupAddress": "Gate 4, Logistics Park, Hyderabad",
+      "deliveryAddress": "Flat 204, Green Heights, Bengaluru",
+      "status": "BOOKED"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201 Created", function () {
+          pm.response.to.have.status(201);
+      });
+      var jsonData = pm.response.json();
+      if (jsonData.id) {
+          pm.collectionVariables.set("shipmentId", jsonData.id);
+          pm.environment.set("shipmentId", jsonData.id);
+      }
+      if (jsonData.trackingNumber) {
+          pm.collectionVariables.set("trackingNumber", jsonData.trackingNumber);
+          pm.environment.set("trackingNumber", jsonData.trackingNumber);
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,7 @@
+$kind: http-request
+description: Lists all registered shipments.
+url: "{{baseUrl}}/api/shipments"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 2000

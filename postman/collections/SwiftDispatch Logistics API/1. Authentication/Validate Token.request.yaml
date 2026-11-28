@@ -1,0 +1,7 @@
+$kind: http-request
+description: Validates the active JWT token.
+url: "{{baseUrl}}/api/auth/validate"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 3000

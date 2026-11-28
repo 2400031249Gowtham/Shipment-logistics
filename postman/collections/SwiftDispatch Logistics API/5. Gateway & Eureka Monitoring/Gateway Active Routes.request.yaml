@@ -1,0 +1,5 @@
+$kind: http-request
+description: Active dynamic routes registered in API Gateway.
+url: "{{baseUrl}}/actuator/gateway/routes"
+method: GET
+order: 2000

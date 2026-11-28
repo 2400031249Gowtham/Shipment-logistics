@@ -1,0 +1,7 @@
+$kind: http-request
+description: Fetches the most recent live location for a shipment.
+url: "{{baseUrl}}/api/tracking/{{trackingNumber}}/latest"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 3000

@@ -1,0 +1,16 @@
+$kind: http-request
+description: Ingests a real-time courier telemetry checkpoint event.
+url: "{{baseUrl}}/api/tracking"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "trackingNumber": "{{trackingNumber}}",
+      "status": "IN_TRANSIT",
+      "location": "Kurnool Regional Sorting Hub, AP"
+    }
+order: 1000

@@ -1,6 +1,10 @@
 # Use this workspace to collaborate
 workspace:
-  id: 85ef15ae-1a5f-4c22-a923-5712f17f94c8
+  id: 82f28627-06ce-48ad-8b3d-800c33f9844d
+
+cloudResources:
+  collections:
+    ../postman/collections/SwiftDispatch Logistics API: swift-dispatch-logistics-ps013
 
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:

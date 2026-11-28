@@ -1,0 +1,7 @@
+$kind: http-request
+description: Health status of tracking-service.
+url: "{{baseUrl}}/api/tracking/health"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 4000

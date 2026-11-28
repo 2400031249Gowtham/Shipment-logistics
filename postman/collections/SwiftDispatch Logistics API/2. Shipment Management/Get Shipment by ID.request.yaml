@@ -1,0 +1,7 @@
+$kind: http-request
+description: Retrieves shipment details by internal primary key.
+url: "{{baseUrl}}/api/shipments/{{shipmentId}}"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 3000

@@ -1,0 +1,7 @@
+$kind: http-request
+description: Health status of notification-service.
+url: "{{baseUrl}}/api/notifications/health"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 3000

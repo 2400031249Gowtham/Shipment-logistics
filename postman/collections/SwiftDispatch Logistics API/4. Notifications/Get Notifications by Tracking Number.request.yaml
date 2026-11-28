@@ -1,0 +1,7 @@
+$kind: http-request
+description: Retrieves all notifications sent for a given tracking number.
+url: "{{baseUrl}}/api/notifications/{{trackingNumber}}"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 2000

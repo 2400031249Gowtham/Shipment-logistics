@@ -1,0 +1,7 @@
+$kind: http-request
+description: Health status of shipment-service.
+url: "{{baseUrl}}/api/shipments/health"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 6000

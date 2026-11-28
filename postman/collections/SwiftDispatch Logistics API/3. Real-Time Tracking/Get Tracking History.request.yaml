@@ -1,0 +1,7 @@
+$kind: http-request
+description: Fetches the full timeline of tracking events for a shipment.
+url: "{{baseUrl}}/api/tracking/{{trackingNumber}}"
+method: GET
+headers:
+  Authorization: Bearer {{jwtToken}}
+order: 2000

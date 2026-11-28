@@ -1,0 +1,3 @@
+$kind: collection
+description: Shipment lifecycle operations handled by shipment-service (Port 8081 via Gateway 8080).
+order: 2000

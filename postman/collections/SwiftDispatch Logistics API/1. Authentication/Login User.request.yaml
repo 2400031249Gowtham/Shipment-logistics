@@ -1,0 +1,26 @@
+$kind: http-request
+description: Authenticates user and returns JWT token.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "gowtham@swiftlogistics.com",
+      "password": "Password123!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      if (jsonData.token) {
+          pm.collectionVariables.set("jwtToken", jsonData.token);
+          pm.environment.set("jwtToken", jsonData.token);
+      }
+    language: text/javascript
+order: 2000

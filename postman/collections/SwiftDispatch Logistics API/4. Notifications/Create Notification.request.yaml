@@ -1,0 +1,17 @@
+$kind: http-request
+description: Dispatches a customer delivery alert.
+url: "{{baseUrl}}/api/notifications"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{jwtToken}}
+body:
+  type: text
+  content: |-
+    {
+      "trackingNumber": "{{trackingNumber}}",
+      "message": "Your courier has arrived at Kurnool Regional Hub and is on schedule.",
+      "type": "SMS",
+      "status": "SENT"
+    }
+order: 1000

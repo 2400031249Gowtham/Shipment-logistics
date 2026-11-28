@@ -1,0 +1,3 @@
+$kind: collection
+description: Infrastructure status and observability endpoints.
+order: 5000

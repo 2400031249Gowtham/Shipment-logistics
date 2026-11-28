@@ -1,0 +1,5 @@
+$kind: http-request
+description: Health status of auth-service.
+url: "{{baseUrl}}/api/auth/health"
+method: GET
+order: 4000

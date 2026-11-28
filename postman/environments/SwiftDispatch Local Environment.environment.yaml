@@ -1,0 +1,20 @@
+name: SwiftDispatch Local Environment
+values:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+  - key: jwtToken
+    value: ''
+  - key: shipmentId
+    value: '1'
+  - key: trackingNumber
+    value: SWIFT-TEST01
+  - key: authServiceUrl
+    value: 'http://localhost:8084'
+  - key: shipmentServiceUrl
+    value: 'http://localhost:8081'
+  - key: trackingServiceUrl
+    value: 'http://localhost:8082'
+  - key: notificationServiceUrl
+    value: 'http://localhost:8083'
+  - key: eurekaUrl
+    value: 'http://localhost:8761'

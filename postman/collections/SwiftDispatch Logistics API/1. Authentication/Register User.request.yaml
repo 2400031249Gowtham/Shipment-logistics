@@ -1,0 +1,29 @@
+$kind: http-request
+description: Registers a new user and returns JWT token.
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Gowtham Reddy",
+      "email": "gowtham@swiftlogistics.com",
+      "password": "Password123!",
+      "role": "ADMIN",
+      "phoneNumber": "+91-9876543210"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201 Created", function () {
+          pm.response.to.have.status(201);
+      });
+      var jsonData = pm.response.json();
+      if (jsonData.token) {
+          pm.collectionVariables.set("jwtToken", jsonData.token);
+          pm.environment.set("jwtToken", jsonData.token);
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Courier telemetry and tracking events handled by tracking-service (Port 8082 via Gateway 8080).
+order: 3000

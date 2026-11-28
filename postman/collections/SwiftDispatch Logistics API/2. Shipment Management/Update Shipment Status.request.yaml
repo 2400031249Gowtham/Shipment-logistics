@@ -1,0 +1,9 @@
+$kind: http-request
+description: Updates lifecycle status (e.g. IN_TRANSIT, DELIVERED).
+url: "{{baseUrl}}/api/shipments/{{shipmentId}}/status?status=IN_TRANSIT"
+method: PATCH
+headers:
+  Authorization: Bearer {{jwtToken}}
+queryParams:
+  status: IN_TRANSIT
+order: 5000
