@@ -1,0 +1,87 @@
+services:
+  eureka-server:
+    build:
+      context: ./eureka-server
+      dockerfile: Dockerfile
+    container_name: swift-eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - PORT=8761
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: swift-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+    depends_on:
+      - eureka-server
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: swift-auth-service
+    ports:
+      - "8084:8084"
+    environment:
+      - PORT=8084
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_PASSWORD=root
+    depends_on:
+      - eureka-server
+
+  shipment-service:
+    build:
+      context: ./shipment-service
+      dockerfile: Dockerfile
+    container_name: swift-shipment-service
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_PASSWORD=root
+    depends_on:
+      - eureka-server
+
+  tracking-service:
+    build:
+      context: ./tracking-service
+      dockerfile: Dockerfile
+    container_name: swift-tracking-service
+    ports:
+      - "8085:8085"
+    environment:
+      - PORT=8085
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_PASSWORD=root
+    depends_on:
+      - eureka-server
+
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    container_name: swift-notification-service
+    ports:
+      - "8083:8083"
+    environment:
+      - PORT=8083
+      - EUREKA_SERVER_URL=http://eureka-server:8761/eureka/
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_PASSWORD=root
+    depends_on:
+      - eureka-server
