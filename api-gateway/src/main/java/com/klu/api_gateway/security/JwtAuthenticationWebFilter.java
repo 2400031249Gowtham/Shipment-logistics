@@ -89,7 +89,8 @@ public class JwtAuthenticationWebFilter implements WebFilter {
 
     private boolean isPublicEndpoint(String path) {
 
-        return path.equals("/api/auth/register")
+        return path.equals("/")
+                || path.equals("/api/auth/register")
                 || path.equals("/api/auth/login")
                 || path.equals("/api/auth/validate")
                 || path.equals("/api/auth/health")
